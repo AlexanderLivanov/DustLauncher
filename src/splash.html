@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>DustLauncher - Loading</title>
+    <link rel="stylesheet" href="splash-style.css" />
+</head>
+
+<body>
+    <div id="splash-container">
+        <div id="logo-wrapper">
+            <div id="logo">DUST</div>
+        </div>
+        <p id="loading-text">Loading...</p>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        function handleUserInput() {
+            ipcRenderer.send('splash-done');
+        }
+
+        window.addEventListener('click', handleUserInput);
+        window.addEventListener('keydown', handleUserInput);
+    </script>
+</body>
+
+</html>
